@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roopal Verma — Content Strategy & Ops</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #E8533A;
+    --coral-light: #FFF0ED;
+    --coral-mid: #F5A090;
+    --ink: #1A1410;
+    --ink-soft: #3D2E28;
+    --sand: #FAF6F1;
+    --sand-mid: #F0E8DE;
+    --gold: #C4933A;
+    --gold-light: #FDF4E3;
+    --teal: #2A7A6A;
+    --teal-light: #E3F4F0;
+    --text-muted: #8C7B72;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(250,246,241,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,180,160,0.2);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--coral); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--coral); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 3rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-shape {
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 55%;
+    height: 110%;
+    background: linear-gradient(135deg, var(--coral-light) 0%, var(--sand-mid) 100%);
+    border-radius: 0 0 0 60% / 0 0 0 40%;
+    z-index: 0;
+  }
+
+  .hero-dots {
+    position: absolute;
+    top: 15%;
+    left: 5%;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    opacity: 0.2;
+  }
+
+  .hero-dots span {
+    width: 4px;
+    height: 4px;
+    background: var(--coral);
+    border-radius: 50%;
+    display: block;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--coral-light);
+    color: var(--coral);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--coral);
+    border-radius: 50%;
+    display: block;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--coral);
+  }
+
+  .hero-title {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-bio {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 2.2rem;
+  }
+
+  .hero-bio strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--coral);
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.8rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.25s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.75rem 1.8rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1.5px solid var(--ink);
+    transition: all 0.25s;
+  }
+
+  .btn-outline:hover {
+    background: var(--ink);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--sand-mid);
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--coral);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  .hero-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .photo-wrapper {
+    position: relative;
+    width: 380px;
+    height: 460px;
+  }
+
+  .photo-frame {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: -20px;
+    bottom: -20px;
+    border: 2px solid var(--coral);
+    border-radius: 20px;
+    opacity: 0.4;
+  }
+
+  .photo-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--sand-mid);
+    border-radius: 20px;
+  }
+
+  .photo-img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 20px;
+  }
+
+  .photo-badge {
+    position: absolute;
+    z-index: 3;
+    bottom: -15px;
+    right: -15px;
+    background: var(--coral);
+    color: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(232,83,58,0.3);
+  }
+
+  .photo-badge strong {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--coral);
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--coral);
+  }
+
+  /* ─── BRAIN / APPROACH ─── */
+  #approach {
+    background: var(--ink);
+    border-radius: 32px;
+    padding: 5rem;
+    max-width: 1100px;
+    margin: 0 auto 4rem;
+    color: white;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #approach::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(232,83,58,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  #approach::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: 30%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(42,122,106,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .approach-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--coral-mid);
+    margin-bottom: 1rem;
+  }
+
+  .approach-label::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--coral);
+    display: block;
+  }
+
+  .approach-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: white;
+    margin-bottom: 1.2rem;
+  }
+
+  .approach-title em { color: var(--coral-mid); font-style: italic; }
+
+  .approach-intro {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.7);
+    max-width: 620px;
+    margin-bottom: 3.5rem;
+  }
+
+  .brain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .brain-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .brain-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .brain-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(232,83,58,0.4);
+    transform: translateY(-4px);
+  }
+
+  .brain-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .brain-card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: white;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+
+  .brain-card-text {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ─── BRAIN SVG DIAGRAM ─── */
+  .brain-diagram-wrap {
+    margin-top: 3.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .brain-diagram-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── EXPERIENCE ─── */
+  #experience {
+    padding: 5rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .exp-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .exp-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2.5rem;
+    background: white;
+    border-radius: 20px;
+    padding: 2.2rem 2.5rem;
+    border: 1px solid rgba(200,180,160,0.2);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--coral);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .exp-card:hover {
+    border-color: rgba(232,83,58,0.2);
+    transform: translateX(4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+  }
+
+  .exp-card:hover::before { opacity: 1; }
+
+  .exp-period {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    padding-top: 0.2rem;
+    line-height: 1.6;
+  }
+
+  .exp-company {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--coral);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+    line-height: 1.25;
+  }
+
+  .exp-desc {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .tag {
+    background: var(--sand-mid);
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    font-weight: 400;
+  }
+
+  .tag.coral { background: var(--coral-light); color: var(--coral); }
+  .tag.teal { background: var(--teal-light); color: var(--teal); }
+  .tag.gold { background: var(--gold-light); color: var(--gold); }
+
+  .exp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--coral);
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 0.8rem;
+    transition: gap 0.2s;
+  }
+
+  .exp-link:hover { gap: 0.7rem; }
+
+  /* ─── PROJECTS ─── */
+  #projects {
+    background: var(--sand-mid);
+    border-radius: 32px;
+    padding: 5rem;
+    max-width: 1100px;
+    margin: 0 auto 4rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(200,180,160,0.3);
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    border-color: var(--coral-mid);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    background: var(--ink);
+    color: white;
+    border: none;
+  }
+
+  .project-card.featured:hover {
+    box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+  }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--sand-mid);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-card.featured .project-num { color: rgba(255,255,255,0.08); }
+
+  .project-emoji {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+  }
+
+  .project-card.featured .project-name { color: white; font-size: 1.5rem; }
+
+  .project-tagline {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--coral);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-card.featured .project-tagline { color: var(--coral-mid); }
+
+  .project-desc {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+
+  .project-card.featured .project-desc { color: rgba(255,255,255,0.65); }
+
+  .project-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .project-links {
+    margin-top: 1.2rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--coral);
+    text-decoration: none;
+    border: 1px solid var(--coral);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    transition: all 0.2s;
+  }
+
+  .project-link:hover {
+    background: var(--coral);
+    color: white;
+  }
+
+  .project-card.featured .project-link {
+    border-color: rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+  }
+
+  .project-card.featured .project-link:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+  }
+
+  .project-impact {
+    background: var(--coral-light);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+
+  .project-card.featured .project-impact {
+    background: rgba(232,83,58,0.15);
+  }
+
+  .project-impact-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--coral);
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  .project-impact-text {
+    font-size: 0.88rem;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .project-card.featured .project-impact-text { color: rgba(255,255,255,0.85); }
+
+  /* ─── SKILLS ─── */
+  #skills {
+    padding: 5rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .skill-group {
+    margin-bottom: 2rem;
+  }
+
+  .skill-group-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .skill-bar-wrap {
+    margin-bottom: 1.1rem;
+  }
+
+  .skill-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-name {
+    font-size: 0.9rem;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .skill-pct {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .skill-bar {
+    height: 5px;
+    background: var(--sand-mid);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--coral);
+    border-radius: 100px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .skill-bar-fill.teal { background: var(--teal); }
+  .skill-bar-fill.gold { background: var(--gold); }
+  .skill-bar-fill.animated { transform: scaleX(1); }
+
+  .skill-tags-area { }
+
+  .skill-tags-group-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .skill-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .skill-pill {
+    padding: 0.45rem 1rem;
+    border-radius: 100px;
+    font-size: 0.84rem;
+    font-weight: 400;
+    background: white;
+    border: 1px solid rgba(200,180,160,0.35);
+    color: var(--ink-soft);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .skill-pill:hover {
+    background: var(--coral-light);
+    border-color: var(--coral-mid);
+    color: var(--coral);
+    transform: translateY(-2px);
+  }
+
+  /* ─── STORY STRIP ─── */
+  .story-strip {
+    background: var(--coral);
+    color: white;
+    padding: 3.5rem 5rem;
+    max-width: 1100px;
+    margin: 0 auto 4rem;
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .story-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    line-height: 0.8;
+    color: rgba(255,255,255,0.2);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .story-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    font-style: italic;
+    color: rgba(255,255,255,0.92);
+  }
+
+  .story-author {
+    margin-top: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    font-style: normal;
+  }
+
+  /* ─── ARTICLES ─── */
+  #writing {
+    padding: 5rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+
+  .article-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid rgba(200,180,160,0.2);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+  }
+
+  .article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+    border-color: var(--coral-mid);
+  }
+
+  .article-cat {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--coral);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+
+  .article-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 0.6rem;
+    flex: 1;
+  }
+
+  .article-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+
+  .article-meta::before {
+    content: '↗';
+    color: var(--coral);
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--ink);
+    padding: 6rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: 'Let's talk';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .contact-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--coral-mid);
+    margin-bottom: 1rem;
+  }
+
+  .contact-label::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--coral);
+    display: block;
+  }
+
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .contact-title em { color: var(--coral-mid); font-style: italic; }
+
+  .contact-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .contact-link.primary {
+    background: var(--coral);
+    color: white;
+  }
+
+  .contact-link.primary:hover {
+    background: white;
+    color: var(--coral);
+    transform: translateY(-2px);
+  }
+
+  .contact-link.ghost {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+  }
+
+  .contact-link.ghost:hover {
+    border-color: white;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero-bg-shape { display: none; }
+    .hero-right { order: -1; }
+    .photo-wrapper { width: 260px; height: 310px; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    #approach { padding: 3rem 2rem; }
+    .brain-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .story-strip { padding: 2.5rem 2rem; grid-template-columns: 1fr; gap: 1rem; }
+    .story-quote-mark { display: none; }
+    #projects { padding: 3rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .exp-card { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+
+  /* Canvas cursor */
+  .cursor-dot {
+    width: 8px; height: 8px;
+    background: var(--coral);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    transform: translate(-50%, -50%);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Roopal<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#approach">Thinking</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#contact">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-dots">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Open to exciting opportunities</div>
+    <h1 class="hero-name">Roopal<br><em>Verma</em></h1>
+    <p class="hero-title">Manager — Content Strategy & Ops</p>
+    <p class="hero-bio">
+      I think about <strong>why people read</strong>, what makes them stay, and what makes them act. Four years of turning that curiosity into content that ranks, converts, and actually means something to the person reading it.
+      <br><br>
+      Architecture school taught me to think in systems. Lockdown handed me a mental-health content brief. The rest, I figured out by paying close attention to people.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="https://www.linkedin.com/in/roopalverma-389a22203/" target="_blank" class="btn-primary">
+        Connect on LinkedIn ↗
+      </a>
+      <a href="#projects" class="btn-outline">See my work</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">4+</span>
+        <span class="stat-label">Years</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">$20k</span>
+        <span class="stat-label">Revenue driven</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">P1</span>
+        <span class="stat-label">Google rankings</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Brands served</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-wrapper">
+      <div class="photo-bg"></div>
+      <div class="photo-frame"></div>
+      <img class="photo-img" src="/mnt/user-data/uploads/1706815965695.jpg" alt="Roopal Verma">
+      <div class="photo-badge">
+        <strong>Content</strong>
+        that connects
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY STRIP -->
+<div class="story-strip fade-up">
+  <div class="story-quote-mark">"</div>
+  <div>
+    <p class="story-text">
+      I named a childhood grief program "An Invisible String" — because sometimes the most powerful content isn't a ranking article. It's the one that makes someone feel less alone.
+    </p>
+    <p class="story-author">— The moment I knew content was what I was meant to do.</p>
+  </div>
+</div>
+
+<!-- APPROACH / BRAIN SECTION -->
+<div id="approach">
+  <div class="approach-label">How I think</div>
+  <h2 class="approach-title">Content is just <em>psychology</em><br>with a publish button.</h2>
+  <p class="approach-intro">
+    I read a lot about how the human brain works — and it shows in how I plan content. Every piece I build starts with one question: what does this person actually need to feel, know, or do right now? The strategy comes after.
+  </p>
+
+  <div class="brain-grid">
+    <div class="brain-card" data-num="01">
+      <div class="brain-icon" style="background: rgba(232,83,58,0.15);">🧠</div>
+      <div class="brain-card-title">Start with the person, not the keyword</div>
+      <p class="brain-card-text">Before I open a keyword tool, I ask: who's reading this at 11pm, slightly tired, with a specific problem? That imagined person shapes the angle, the tone, and the structure of everything I write or brief.</p>
+    </div>
+    <div class="brain-card" data-num="02">
+      <div class="brain-icon" style="background: rgba(42,122,106,0.15);">🔗</div>
+      <div class="brain-card-title">Content that earns attention, not just traffic</div>
+      <p class="brain-card-text">I've had articles rank on page one and I've had articles land partnerships (Candy AI reached out because of one piece). The difference is intent — traffic you can buy, trust you have to build word by word.</p>
+    </div>
+    <div class="brain-card" data-num="03">
+      <div class="brain-icon" style="background: rgba(196,147,58,0.15);">🎯</div>
+      <div class="brain-card-title">Strategy is ops in disguise</div>
+      <p class="brain-card-text">Great content ideas die without a system behind them. At UNI Media, I manage the full loop — ideation, scripting, repurposing, team coordination, quality checks. The strategy only lands when the operations are clean.</p>
+    </div>
+    <div class="brain-card" data-num="04">
+      <div class="brain-icon" style="background: rgba(232,83,58,0.1);">📐</div>
+      <div class="brain-card-title">Architecture thinking in every content plan</div>
+      <p class="brain-card-text">I studied architecture before content, and that habit of thinking in structure, flow, and user journey never left. I see a content plan the way an architect sees a floor plan — every room must serve a purpose.</p>
+    </div>
+    <div class="brain-card" data-num="05">
+      <div class="brain-icon" style="background: rgba(42,122,106,0.1);">🔄</div>
+      <div class="brain-card-title">One idea, many rooms</div>
+      <p class="brain-card-text">I'm obsessed with repurposing done right. Not copy-pasting across platforms — finding what the same idea sounds like in a YouTube script versus a LinkedIn carousel versus an Instagram reel. Same soul, different shape.</p>
+    </div>
+    <div class="brain-card" data-num="06">
+      <div class="brain-icon" style="background: rgba(196,147,58,0.12);">💡</div>
+      <div class="brain-card-title">Emotion is the brief, not a bonus</div>
+      <p class="brain-card-text">Whether I'm writing about SaaS tools or personal branding, I ask: what do I want this person to feel when they close the tab? Confident? Curious? Like they just learned something from a friend? That feeling is the brief.</p>
+    </div>
+  </div>
+
+  <!-- Brain Diagram SVG -->
+  <div class="brain-diagram-wrap">
+    <p class="brain-diagram-title">My content strategy process</p>
+    <svg width="100%" viewBox="0 0 960 220" xmlns="http://www.w3.org/2000/svg" role="img">
+      <title>Roopal's content strategy process</title>
+      <desc>A flow diagram showing the 5-step content strategy process: Understand the person → Find the gap → Build the angle → Create & distribute → Measure & refine</desc>
+
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#E8533A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- step boxes -->
+      <!-- Step 1 -->
+      <rect x="20" y="60" width="155" height="100" rx="14" fill="rgba(232,83,58,0.12)" stroke="#E8533A" stroke-width="1" stroke-opacity="0.4"/>
+      <text x="97" y="98" text-anchor="middle" font-family="'Playfair Display',serif" font-size="14" font-weight="700" fill="#E8533A" font-style="italic">Understand</text>
+      <text x="97" y="116" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" fill="rgba(255,255,255,0.5)">the person</text>
+      <text x="97" y="134" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="rgba(255,255,255,0.3)">psychology first</text>
+      <text x="97" y="74" text-anchor="middle" font-family="'Playfair Display',serif" font-size="28" font-weight="700" fill="rgba(232,83,58,0.15)">01</text>
+
+      <!-- Arrow 1 -->
+      <line x1="178" y1="110" x2="205" y2="110" stroke="#E8533A" stroke-width="1.5" marker-end="url(#arr2)" stroke-opacity="0.6"/>
+
+      <!-- Step 2 -->
+      <rect x="208" y="60" width="155" height="100" rx="14" fill="rgba(42,122,106,0.12)" stroke="#2A7A6A" stroke-width="1" stroke-opacity="0.4"/>
+      <text x="285" y="98" text-anchor="middle" font-family="'Playfair Display',serif" font-size="14" font-weight="700" fill="#4ABDA0" font-style="italic">Find the gap</text>
+      <text x="285" y="116" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" fill="rgba(255,255,255,0.5)">keyword + intent</text>
+      <text x="285" y="134" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="rgba(255,255,255,0.3)">what's missing</text>
+      <text x="285" y="74" text-anchor="middle" font-family="'Playfair Display',serif" font-size="28" font-weight="700" fill="rgba(42,122,106,0.15)">02</text>
+
+      <!-- Arrow 2 -->
+      <line x1="366" y1="110" x2="393" y2="110" stroke="#E8533A" stroke-width="1.5" marker-end="url(#arr2)" stroke-opacity="0.6"/>
+
+      <!-- Step 3 -->
+      <rect x="396" y="60" width="155" height="100" rx="14" fill="rgba(196,147,58,0.12)" stroke="#C4933A" stroke-width="1" stroke-opacity="0.4"/>
+      <text x="473" y="98" text-anchor="middle" font-family="'Playfair Display',serif" font-size="14" font-weight="700" fill="#D4A84B" font-style="italic">Build the angle</text>
+      <text x="473" y="116" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" fill="rgba(255,255,255,0.5)">hook + structure</text>
+      <text x="473" y="134" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="rgba(255,255,255,0.3)">emotion + logic</text>
+      <text x="473" y="74" text-anchor="middle" font-family="'Playfair Display',serif" font-size="28" font-weight="700" fill="rgba(196,147,58,0.12)">03</text>
+
+      <!-- Arrow 3 -->
+      <line x1="554" y1="110" x2="581" y2="110" stroke="#E8533A" stroke-width="1.5" marker-end="url(#arr2)" stroke-opacity="0.6"/>
+
+      <!-- Step 4 -->
+      <rect x="584" y="60" width="170" height="100" rx="14" fill="rgba(232,83,58,0.12)" stroke="#E8533A" stroke-width="1" stroke-opacity="0.4"/>
+      <text x="669" y="91" text-anchor="middle" font-family="'Playfair Display',serif" font-size="14" font-weight="700" fill="#E8533A" font-style="italic">Create &amp;</text>
+      <text x="669" y="109" text-anchor="middle" font-family="'Playfair Display',serif" font-size="14" font-weight="700" fill="#E8533A" font-style="italic">distribute</text>
+      <text x="669" y="127" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" fill="rgba(255,255,255,0.5)">right platform</text>
+      <text x="669" y="145" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="rgba(255,255,255,0.3)">right format</text>
+      <text x="669" y="74" text-anchor="middle" font-family="'Playfair Display',serif" font-size="28" font-weight="700" fill="rgba(232,83,58,0.08)">04</text>
+
+      <!-- Arrow 4 -->
+      <line x1="757" y1="110" x2="784" y2="110" stroke="#E8533A" stroke-width="1.5" marker-end="url(#arr2)" stroke-opacity="0.6"/>
+
+      <!-- Step 5 -->
+      <rect x="787" y="60" width="155" height="100" rx="14" fill="rgba(42,122,106,0.12)" stroke="#2A7A6A" stroke-width="1" stroke-opacity="0.4"/>
+      <text x="864" y="98" text-anchor="middle" font-family="'Playfair Display',serif" font-size="14" font-weight="700" fill="#4ABDA0" font-style="italic">Measure &amp;</text>
+      <text x="864" y="116" text-anchor="middle" font-family="'Playfair Display',serif" font-size="14" font-weight="700" fill="#4ABDA0" font-style="italic">refine</text>
+      <text x="864" y="134" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="rgba(255,255,255,0.3)">iterate always</text>
+      <text x="864" y="74" text-anchor="middle" font-family="'Playfair Display',serif" font-size="28" font-weight="700" fill="rgba(42,122,106,0.12)">05</text>
+    </svg>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-up">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Where I've been<br>and what I <em>built there</em></h2>
+
+  <div class="exp-grid">
+
+    <div class="exp-card">
+      <div>
+        <p class="exp-period">Aug 2025 – Present<br><br>Canada (Remote)</p>
+      </div>
+      <div>
+        <p class="exp-company">UNI Media House</p>
+        <h3 class="exp-role">Manager — Content Strategy & Ops</h3>
+        <p class="exp-desc">
+          I help online businesses and personal brands grow revenue through the right content — not more content. At UNI Media, I work directly with the founder to shape his personal brand on LinkedIn, mine ideas from his long-form YouTube videos, and repurpose them across platforms without losing the original voice.<br><br>
+          Beyond the founder's brand, I'm also building content for <strong>Mane Coffee</strong>, a new venture we're taking from zero — scripting, carousel posts, creative direction for video, and platform strategy. We don't chase views. We go after the right people seeing the right thing. Result: ~$20k in revenue contributed since I joined.
+        </p>
+        <div class="exp-tags">
+          <span class="tag coral">Personal Branding</span>
+          <span class="tag coral">Content Ops</span>
+          <span class="tag teal">Video Strategy</span>
+          <span class="tag">LinkedIn</span>
+          <span class="tag">Instagram</span>
+          <span class="tag gold">Brand Building</span>
+        </div>
+        <a class="exp-link" href="https://www.youtube.com/@AkashDamodaran/videos" target="_blank">Akash Damodaran's YouTube →</a>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <p class="exp-period">Feb 2023 – Apr 2025<br><br>Nagpur</p>
+      </div>
+      <div>
+        <p class="exp-company">Affinco</p>
+        <h3 class="exp-role">Content Marketing Executive</h3>
+        <p class="exp-desc">
+          My two years at this digital marketing agency were a masterclass in writing content that actually performs. I wrote long-form blogs across SaaS, AI, Nutra, and health — and watched them climb to page one of Google. I wrote coupon articles that drove a significant chunk of the agency's revenue. I wrote ad copies, landing pages, PR pieces, case studies, and LinkedIn articles.<br><br>
+          The piece I'm most proud of? A Candy AI review so thorough and well-angled that <strong>Candy AI themselves reached out to the agency for a partnership.</strong> That's content working exactly the way it should.
+        </p>
+        <div class="exp-tags">
+          <span class="tag coral">SEO Blogging</span>
+          <span class="tag teal">Keyword Research</span>
+          <span class="tag">SaaS / AI</span>
+          <span class="tag">Ad Copy</span>
+          <span class="tag gold">Landing Pages</span>
+          <span class="tag">PR Writing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <p class="exp-period">Apr 2022 – Jan 2023<br><br>Dehradun</p>
+      </div>
+      <div>
+        <p class="exp-company">IMS Unison University</p>
+        <h3 class="exp-role">IQAC Assistant</h3>
+        <p class="exp-desc">
+          Managed and developed content for the university website, contributed to promotional strategy during fests, and tracked communication performance. An early lesson in making institutional content feel human rather than bureaucratic.
+        </p>
+        <div class="exp-tags">
+          <span class="tag">Web Content</span>
+          <span class="tag">Event Promotion</span>
+          <span class="tag teal">Digital Strategy</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <p class="exp-period">May 2021 – Jul 2021<br><br>Remote (Internship)</p>
+      </div>
+      <div>
+        <p class="exp-company">MindCafe</p>
+        <h3 class="exp-role">Content & Collaboration Strategy Associate</h3>
+        <p class="exp-desc">
+          This is where it all began. Lockdown, an architecture grad with too much time and a genuine interest in human psychology — and a mental health platform that needed content for its courses. I created content for Mindtreats transformational programs and collaborated with mentors for outreach.<br><br>
+          I also <strong>named and helped conceptualise a childhood grief healing program called "An Invisible String"</strong> — designed for children who lose parents early. The idea was to help them feel that the people they lost are still holding on — through memory, through activity, through presence. The founder loved it. That project is what made me realise content could be more than marketing.
+        </p>
+        <div class="exp-tags">
+          <span class="tag coral">Mental Health Content</span>
+          <span class="tag">Course Development</span>
+          <span class="tag gold">Brand Naming</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div id="projects" class="fade-up">
+  <div style="padding: 0 0 1.5rem;">
+    <div class="section-label">Selected work</div>
+    <h2 class="section-title">Projects I've <em>shaped</em></h2>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- Featured -->
+    <div class="project-card featured">
+      <div class="project-meta">
+        <div>
+          <div class="project-tagline">Personal Brand Strategy</div>
+          <h3 class="project-name">Building Akash Damodaran's brand from inside out</h3>
+          <p class="project-desc">
+            Akash runs UNI Media House and has a growing YouTube presence focused on helping online businesses. My role isn't just "post content" — it's to find the real ideas buried in long-form videos and translate them into formats his LinkedIn audience and Instagram followers will actually stop for.<br><br>
+            I mine insights from each video, write LinkedIn posts in his voice (not a copy-paste job — his tone, his energy, his perspective), build Instagram carousels, and help shape the creative direction for his video production. We're not optimising for vanity metrics. We're talking to buyers. And it's working.
+          </p>
+          <div class="project-impact" style="margin-top: 1.5rem;">
+            <div class="project-impact-label">Impact</div>
+            <div class="project-impact-text">~$20,000 in revenue attributed since joining in August 2025</div>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://www.youtube.com/@AkashDamodaran/videos" target="_blank" class="project-link">YouTube ↗</a>
+          <a href="https://www.instagram.com/akashdamodaran74/" target="_blank" class="project-link">Instagram ↗</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div class="project-num">01</div>
+          <p class="project-desc" style="margin-top: 1rem;">
+            <strong style="color: rgba(255,255,255,0.85); font-size: 1rem;">How I approach it:</strong><br><br>
+            Every piece of content starts with a question I genuinely want answered. Then I ask: would Akash say this? In what context? To which person? I work backwards from the audience's problem to his story, and forward from his story to something useful. That loop — empathy to insight to content — is the whole strategy.
+          </p>
+        </div>
+        <div style="background: rgba(255,255,255,0.04); border-radius: 12px; padding: 1.2rem; margin-top: 1.5rem;">
+          <p style="font-size: 0.78rem; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Also handling</p>
+          <p style="font-size: 0.92rem; color: rgba(255,255,255,0.7);">Mane Coffee — content & brand strategy for UNI Media's upcoming coffee brand</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-tagline">SEO & Content Strategy</div>
+      <h3 class="project-name">Nexia Healthcare — Australian health brand</h3>
+      <p class="project-desc">
+        Freelance project for an Australia-based healthcare website. I did keyword research, identified content gaps, wrote SEO blogs that were built to rank — not just fill space — and contributed page-level content as well. Link building was part of the brief too.
+      </p>
+      <div class="project-impact">
+        <div class="project-impact-label">Approach</div>
+        <div class="project-impact-text" style="color: var(--ink-soft);">Healthcare content requires trust first, keywords second. Every piece was written like a source, not a sales page.</div>
+      </div>
+      <div class="project-links">
+        <a href="https://nexiahealthcare.com/" target="_blank" class="project-link">Visit site ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-tagline">Creator Content & Reels</div>
+      <h3 class="project-name">Sahibaa — Instagram influencer content</h3>
+      <p class="project-desc">
+        Helped an Instagram influencer find her voice in reels. I wrote scripts that sounded like her — not like a brief — and helped her figure out what kind of content was actually building an audience versus just getting likes.
+      </p>
+      <div class="project-impact">
+        <div class="project-impact-label">Approach</div>
+        <div class="project-impact-text" style="color: var(--ink-soft);">Influencer content lives or dies by authenticity. My job was to disappear into her voice completely.</div>
+      </div>
+      <div class="project-links">
+        <a href="https://www.instagram.com/ssahiiba" target="_blank" class="project-link">Profile ↗</a>
+        <a href="https://www.instagram.com/reel/DQD3UMpk9nE/" target="_blank" class="project-link">Reel 1 ↗</a>
+        <a href="https://www.instagram.com/reel/DQ4ON0lkwBy/" target="_blank" class="project-link">Reel 2 ↗</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="fade-up">
+  <div class="section-label">What I bring</div>
+  <h2 class="section-title">Skills that <em>show up</em><br>in the work</h2>
+
+  <div class="skills-layout">
+    <div>
+      <div class="skill-group">
+        <p class="skill-group-label">Content & Strategy</p>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span class="skill-name">Content Strategy</span><span class="skill-pct">95%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width: 95%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span class="skill-name">SEO & Keyword Research</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width: 90%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span class="skill-name">Content Operations</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill teal" style="width: 88%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span class="skill-name">Personal Branding</span><span class="skill-pct">92%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width: 92%"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-label">Writing & Formats</p>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span class="skill-name">Long-form Blogs & SEO Articles</span><span class="skill-pct">95%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width: 95%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span class="skill-name">Video / Reel Scripting</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill gold" style="width: 85%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span class="skill-name">LinkedIn & Social Content</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill teal" style="width: 90%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span class="skill-name">Prompt Engineering</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill gold" style="width: 80%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-tags-area">
+      <p class="skill-tags-group-label">Core tools & areas</p>
+      <div class="skill-cloud">
+        <span class="skill-pill">Content Strategy</span>
+        <span class="skill-pill">SEO</span>
+        <span class="skill-pill">Keyword Research</span>
+        <span class="skill-pill">WordPress</span>
+        <span class="skill-pill">Content Marketing</span>
+        <span class="skill-pill">Prompt Engineering</span>
+        <span class="skill-pill">Brand Voice</span>
+        <span class="skill-pill">Repurposing</span>
+        <span class="skill-pill">Editorial Planning</span>
+        <span class="skill-pill">Link Building</span>
+        <span class="skill-pill">Content Ops</span>
+        <span class="skill-pill">A/B Testing</span>
+        <span class="skill-pill">PR Writing</span>
+        <span class="skill-pill">Ad Copywriting</span>
+        <span class="skill-pill">Case Studies</span>
+        <span class="skill-pill">Coupon Marketing</span>
+        <span class="skill-pill">Landing Pages</span>
+        <span class="skill-pill">Course Content</span>
+      </div>
+
+      <p class="skill-tags-group-label" style="margin-top: 0.5rem;">Industries I've written for</p>
+      <div class="skill-cloud">
+        <span class="skill-pill">SaaS / AI Tools</span>
+        <span class="skill-pill">Healthcare</span>
+        <span class="skill-pill">Mental Health</span>
+        <span class="skill-pill">E-commerce</span>
+        <span class="skill-pill">Personal Branding</span>
+        <span class="skill-pill">Education</span>
+        <span class="skill-pill">Food & Beverage</span>
+        <span class="skill-pill">Nutraceuticals</span>
+      </div>
+
+      <div style="background: var(--coral-light); border-radius: 16px; padding: 1.5rem; margin-top: 1rem; border-left: 3px solid var(--coral);">
+        <p style="font-size: 0.8rem; font-weight: 500; color: var(--coral); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem;">Education</p>
+        <p style="font-size: 0.95rem; font-weight: 500; color: var(--ink);">Bachelor of Architecture</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">DIT University, Dehradun — 2020</p>
+        <p style="font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.6rem; line-height: 1.6;">Architecture didn't become my career — but thinking in systems, flow, and user experience absolutely did.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="writing" class="fade-up">
+  <div class="section-label">Published work</div>
+  <h2 class="section-title">Articles that <em>ranked</em></h2>
+  <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 560px; line-height: 1.7; margin-top: 0.5rem;">
+    These are a handful of articles from my time at Affinco. Some reached page one of Google. One landed a brand partnership.
+  </p>
+
+  <div class="articles-grid">
+    <a class="article-card" href="https://aimojo.io/build-ai-agents-llama-4-autogen/" target="_blank">
+      <div class="article-cat">AI / SaaS</div>
+      <div class="article-title">Build AI Agents with LLaMA 4 & Autogen</div>
+      <p style="font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; flex: 1;">Technical long-form that balances depth with readability — written for developers who are skeptical of fluffy AI content.</p>
+      <div class="article-meta">Read on AIMojo</div>
+    </a>
+
+    <a class="article-card" href="https://aimojo.io/create-virtual-influencer/" target="_blank">
+      <div class="article-cat">AI / Creator Economy</div>
+      <div class="article-title">How to Create a Virtual Influencer</div>
+      <p style="font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; flex: 1;">Ranked content covering an emerging topic before it became saturated. Written to catch early search intent.</p>
+      <div class="article-meta">Read on AIMojo</div>
+    </a>
+
+    <a class="article-card" href="https://aimojo.io/candy-ai-vs-muah-ai-which-ai-companion-fits-your-lifestyle/" target="_blank">
+      <div class="article-cat">AI Companions — Partnership piece</div>
+      <div class="article-title">Candy AI vs Muah AI — Which Fits Your Lifestyle?</div>
+      <p style="font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; flex: 1;">The article that earned a brand partnership inquiry from Candy AI directly. Written with intent clarity and genuine comparison depth.</p>
+      <div class="article-meta">Read on AIMojo</div>
+    </a>
+
+    <a class="article-card" href="https://amz.ninja/helium-10-market-tracker-360/" target="_blank">
+      <div class="article-cat">SaaS / E-commerce Tools</div>
+      <div class="article-title">Helium 10 Market Tracker 360 — Full Breakdown</div>
+      <p style="font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; flex: 1;">Tool review content built to serve someone actually deciding whether to buy — not just scan and bounce.</p>
+      <div class="article-meta">Read on AMZ Ninja</div>
+    </a>
+
+    <a class="article-card" href="https://aimojo.io/create-ai-news-anchor/" target="_blank">
+      <div class="article-cat">AI Tools</div>
+      <div class="article-title">Create an AI News Anchor</div>
+      <p style="font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; flex: 1;">Step-by-step guide angled for creators entering AI video — hits both search intent and reader curiosity.</p>
+      <div class="article-meta">Read on AIMojo</div>
+    </a>
+
+    <a class="article-card" href="https://amz.ninja/helium-10-statistics/" target="_blank">
+      <div class="article-cat">Data / SaaS</div>
+      <div class="article-title">Helium 10 Statistics — Key Numbers & Insights</div>
+      <p style="font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; flex: 1;">Statistics-led content that earns backlinks — structured for both featured snippets and journalist citations.</p>
+      <div class="article-meta">Read on AMZ Ninja</div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div style="position: relative; z-index: 2;">
+    <div class="contact-label">Get in touch</div>
+    <h2 class="contact-title">Got a brand that<br>needs a <em>real voice?</em></h2>
+    <p class="contact-sub">
+      Whether it's a full content strategy, a specific project, or just a conversation about what your brand actually needs — I'm genuinely happy to talk.
+    </p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/roopalverma-389a22203/" target="_blank" class="contact-link primary">
+        Connect on LinkedIn ↗
+      </a>
+      <a href="mailto:roopalv2@gmail.com" class="contact-link ghost">
+        roopalv2@gmail.com
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Roopal Verma — Made with intention, not just tools.
+</footer>
+
+<script>
+  // Cursor dot
+  const dot = document.getElementById('cursorDot');
+  document.addEventListener('mousemove', e => {
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Animate skill bars
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.classList.add('animated');
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Animate skill bars on scroll (for skills section)
+  const skillsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.classList.add('animated');
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('#skills').forEach(el => skillsObserver.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 2px 20px rgba(0,0,0,0.06)' : 'none';
+  });
+</script>
+
+</body>
+</html>
